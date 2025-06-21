@@ -1,0 +1,28 @@
+.status {
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 5px;
+    color: #fff;
+  }
+  
+  .status-shipped {
+    background-color: #17a2b8;
+  }
+  
+  .status-delivered {
+    background-color: #28a745;
+  }
+  
+  .status-cancelled {
+    background-color: #dc3545;
+  }
+  
+  .status-pending {
+    background-color: #ffc107;
+    color: #212529;
+  }
+  
+  .status-order-placed {
+    background-color: #6c757d;
+  }
+  

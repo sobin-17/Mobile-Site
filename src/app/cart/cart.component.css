@@ -1,0 +1,23 @@
+.card {
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .img-fluid {
+    max-height: 150px;
+    object-fit: contain;
+  }
+  .buy-now-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .buy-now-btn:hover {
+    background-color: #218838;
+    cursor: pointer;
+  }
+  

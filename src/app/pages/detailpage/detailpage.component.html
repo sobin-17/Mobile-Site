@@ -1,0 +1,158 @@
+<div class="container">
+  <div [ngClass]="isSidePanelVisible ?'col-9' :'col-8'">
+    <div class="card">
+        <button class="btn btn-sm btn-success" (click)="openSidePanel()"><img [src]="selectedData.img" class="card-img-top" alt="{{selectedData.title}}"></button>
+        <div class="card-body">
+          <h5 class="card-title">{{ selectedData.title }}</h5>
+          <p class="card-text">{{ selectedData.description }}</p>
+          <p><strong>Price:</strong> {{ selectedData.specifications.price }}</p>
+          <div class="action-buttons">
+            <button class="add-to-cart-btn" (click)="addToCart(selectedData)">Add to Cart</button>
+            <button class="buy-now-btn" (click)="buyNow(selectedData)">Buy Now</button>
+
+        </div>
+        </div>
+      </div>
+  </div>   
+      <div class="col-4" *ngIf="isSidePanelVisible">
+        <div class="card">
+          <button class="btn btn-sm btn-success" (click)="closeSidePanel()"><img [src]="selectedData.img" class="card-img-top" alt="{{selectedData.title}}"></button>
+          <div class="card-body">
+            <h5 class="card-title">{{ selectedData.title }}</h5>
+          </div>
+          
+            
+            
+          
+        </div>
+        <div class="spec-section">
+          <h4>Specifications</h4>
+      
+          <div class="spec-block">
+            <h5>MOBILE CATEGORY</h5>
+            <div class="spec-row">
+              <span>Mobile Type</span>
+              <strong>{{ selectedData.specifications.mobileCategory.type }}</strong>
+            </div>
+            <div class="spec-row">
+              <span>Mobile Design</span>
+              <strong>{{ selectedData.specifications.mobileCategory.design }}</strong>
+            </div>
+          </div>
+      
+          <div class="spec-block">
+            <h5>MANUFACTURER DETAILS</h5>
+            <div class="spec-row">
+              <span>Brand</span>
+              <strong>{{ selectedData.specifications.manufacturer.brand }}</strong>
+            </div>
+            <div class="spec-row">
+              <span>Model Series</span>
+              <strong>{{ selectedData.specifications.manufacturer.series }}</strong>
+            </div>
+            <div class="spec-row">
+              <span>Model Number</span>
+              <strong>{{ selectedData.specifications.manufacturer.model }}</strong>
+            </div>
+          </div>
+      
+          <div class="spec-block">
+            <h5>PRODUCT DIMENSIONS (OPEN)</h5>
+            <div class="spec-row">
+              <span>Dimensions In CM (WxDxH)</span>
+              <strong>{{ selectedData.specifications.dimensions.cm }}</strong>
+            </div>
+            <div class="spec-row">
+              <span>Main Unit Weight</span>
+              <strong>{{ selectedData.specifications.dimensions.weight }}</strong>
+            </div>
+            <div class="spec-row">
+              <span>Dimensions In Inches (WxDxH)</span>
+              <strong>{{ selectedData.specifications.dimensions.inches }}</strong>
+            </div>
+          </div>
+        </div>
+        <div class="spec-block">
+          <h5>DISPLAY</h5>
+          <div class="spec-row">
+            <span>Type</span>
+            <strong>{{ selectedData.specifications.display.type }}</strong>
+          </div>
+          <div class="spec-row">
+            <span>Size</span>
+            <strong>{{ selectedData.specifications.display.size }}</strong>
+          </div>
+          <div class="spec-row">
+            <span>Resolution</span>
+            <strong>{{ selectedData.specifications.display.resolution }}</strong>
+          </div>
+          <div class="spec-row">
+            <span>Protection</span>
+            <strong>{{ selectedData.specifications.display.protection }}</strong>
+          </div>
+        </div>
+        
+        <div class="spec-block">
+          <h5>LAUNCH DETAILS</h5>
+          <div class="spec-row">
+            <span>Announced</span>
+            <strong>{{ selectedData.specifications.launch.announced }}</strong>
+          </div>
+          <div class="spec-row">
+            <span>Released</span>
+            <strong>{{ selectedData.specifications.launch.released }}</strong>
+          </div>
+        </div>
+        
+        <div class="spec-block">
+          <h5>PERFORMANCE</h5>
+          <div class="spec-row">
+            <span>OS</span>
+            <strong>{{ selectedData.specifications.os }}</strong>
+          </div>
+          <div class="spec-row">
+            <span>Chipset</span>
+            <strong>{{ selectedData.specifications.chipset }}</strong>
+          </div>
+          <div class="spec-row">
+            <span>Memory</span>
+            <strong>{{ selectedData.specifications.memory }}</strong>
+          </div>
+        </div>
+        
+        <div class="spec-block">
+          <h5>CAMERA</h5>
+          <div class="spec-row">
+            <span>Main Camera</span>
+            <strong>{{ selectedData.specifications.mainCamera }}</strong>
+          </div>
+          <div class="spec-row">
+            <span>Selfie Camera</span>
+            <strong>{{ selectedData.specifications.selfieCamera }}</strong>
+          </div>
+        </div>
+        
+        <div class="spec-block">
+          <h5>BATTERY & CHARGING</h5>
+          <div class="spec-row">
+            <span>Battery</span>
+            <strong>{{ selectedData.specifications.battery }}</strong>
+          </div>
+        </div>
+        
+        <div class="spec-block">
+          <h5>PRICE & COLORS</h5>
+          <div class="spec-row">
+            <span>Available Colors</span>
+            <strong>{{ selectedData.specifications.colors }}</strong>
+          </div>
+          <div class="spec-row">
+            <span>Price</span>
+            <strong>{{ selectedData.specifications.price }}</strong>
+          </div>
+        </div>
+        
+
+      </div>
+
+</div>

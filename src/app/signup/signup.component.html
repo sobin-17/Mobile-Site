@@ -1,0 +1,57 @@
+<!-- HTML -->
+<div class="signup-wrapper">
+    
+  
+    <!-- Right: Sign-Up Form -->
+    <div class="container signup-form">
+      <p class="headline">Sign Up</p>
+  
+      <div class="box">
+        <p>Name</p>
+        <input type="text" placeholder="Enter your name">
+      </div>
+  
+      <div class="box">
+        <p>Email</p>
+        <input type="email" placeholder="Enter your email">
+      </div>
+  
+      <div class="box">
+        <p>Password</p>
+        <input type="password" placeholder="Enter your password">
+      </div>
+  
+      <div class="box">
+        <p>Contact Number</p>
+        <input type="tel" placeholder="Enter your contact number">
+      </div>
+  
+      <div class="box">
+        <p>Street Address</p>
+        <input type="text" placeholder="Enter your street address">
+      </div>
+  
+      <div class="box" style="display: flex; gap: 10px;">
+        <div style="flex: 1;">
+          <p>City</p>
+          <input type="text" placeholder="City">
+        </div>
+        <div style="flex: 1;">
+          <p>County</p>
+          <input type="text" placeholder="County">
+        </div>
+      </div>
+  
+      <div class="box">
+        <p>Pincode</p>
+        <input type="text" placeholder="Enter your pincode">
+      </div>
+  
+      <button class="loginBtn" (click)="onSignup()">Sign Up</button>
+  
+      <p class="text">
+        Already have an account? <a routerLink="/login">Login</a>
+      </p>
+    </div>
+  </div>
+  

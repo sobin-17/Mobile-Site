@@ -1,0 +1,9 @@
+<div class="container mt-4 text-center">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <p>Thank you for shopping with us.</p>
+    <img [src]="order?.img" style="max-width: 200px;" class="my-3">
+    <h4>{{ order?.title }}</h4>
+    <p>Total Paid: ₹{{ order?.specifications?.price }}</p>
+    <a class="btn btn-primary mt-3" routerLink="/orders">Go to My Orders</a>
+  </div>
+  

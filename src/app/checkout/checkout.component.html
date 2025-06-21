@@ -1,0 +1,18 @@
+<div class="container mt-4">
+    <h3>Checkout</h3>
+    <div *ngIf="cartItems.length > 0; else empty">
+      <div *ngFor="let item of cartItems" class="card mb-3">
+        <div class="card-body">
+          <h5>{{ item.title }}</h5>
+          <p>{{ item.description }}</p>
+          <p><strong>Price:</strong> {{ item.specifications.price }}</p>
+        </div>
+      </div>
+      <p><strong>Total:</strong> {{ getTotal() }}</p>
+      <button class="btn btn-success" (click)="placeOrder()">Place Order</button>
+    </div>
+    <ng-template #empty>
+      <p>No items to checkout.</p>
+    </ng-template>
+  </div>
+  

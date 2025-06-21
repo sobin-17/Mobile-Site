@@ -1,0 +1,53 @@
+<div class="container mt-4">
+    <h3>Your Orders</h3>
+    <div *ngIf="orders.length > 0; else noOrders">
+      <div *ngFor="let order of orders" class="card mb-3">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img [src]="order.img" class="img-fluid rounded-start" alt="{{order.title}}">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="card-title">{{ order.title }}</h5>
+              <p class="card-text">{{ order.description }}</p>
+              <p class="card-text"><strong>Status:</strong>
+                <span [ngClass]="{
+                    'text-primary': order.status === 'Order Placed',
+                    'text-info': order.status === 'Shipped',
+                    'text-success': order.status === 'Delivered',
+                    'text-danger': order.status === 'Cancelled'
+                  }">
+                    {{ order.status }}
+                  </span>
+                  
+               </p>
+              <p class="card-text"><strong>Price:</strong> {{ order.specifications?.price }}</p>
+              <p class="card-text">
+                <small class="text-muted">Ordered on: {{ order.date | date }}</small>
+              </p>
+  
+              <div class="mt-2">
+                <button class="btn btn-sm btn-warning me-2"
+  *ngIf="order.status !== 'Delivered' && order.status !== 'Cancelled'"
+  (click)="nextStatus(order.id.toString(), order.status)">
+  Next Status
+</button>
+
+<button class="btn btn-sm btn-danger"
+  *ngIf="order.status !== 'Cancelled' && order.status !== 'Delivered'"
+  (click)="cancelOrder(order.id.toString())">
+  Cancel Order
+</button>
+
+              </div>
+  
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #noOrders>
+      <p>No orders found.</p>
+    </ng-template>
+  </div>
+  

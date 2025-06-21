@@ -1,0 +1,49 @@
+<div class="container mt-4">
+  <h2 class="mb-3">🛒 Payment for <strong>{{ product?.title }}</strong></h2>
+  <p><strong>Price:</strong> ₹{{ getPrice() }}</p>
+
+<!-- Payment Options -->
+<div class="card p-3">
+  <h5>Select Payment Method</h5>
+  <div class="form-check mt-2">
+    <input class="form-check-input" type="radio" name="paymentMode" id="card" value="card" [(ngModel)]="paymentMode" required>
+    <label class="form-check-label" for="card">💳 Credit/Debit Card</label>
+  </div>
+
+  <div class="form-check mt-2">
+    <input class="form-check-input" type="radio" name="paymentMode" id="upi" value="upi" [(ngModel)]="paymentMode">
+    <label class="form-check-label" for="upi">📱 UPI / Netbanking</label>
+  </div>
+
+  <div class="form-check mt-2">
+    <input class="form-check-input" type="radio" name="paymentMode" id="cod" value="cod" [(ngModel)]="paymentMode">
+    <label class="form-check-label" for="cod">🚚 Cash on Delivery</label>
+  </div>
+</div>
+
+<!-- Card Details -->
+<div class="card p-3 mt-3" *ngIf="paymentMode === 'card'">
+  <h6>Enter Card Details</h6>
+  <input class="form-control mb-2" placeholder="Card Number" [(ngModel)]="cardNumber" name="cardNumber" required pattern="\\d{16}">
+  <input class="form-control mb-2" placeholder="Expiry Date (MM/YY)" [(ngModel)]="expiry" name="expiry" required pattern="(0[1-9]|1[0-2])\\/\\d{2}">
+  <input class="form-control mb-2" placeholder="CVV" [(ngModel)]="cvv" name="cvv" required pattern="\\d{3}">
+</div>
+
+<!-- UPI Option -->
+<div class="card p-3 mt-3" *ngIf="paymentMode === 'upi'">
+  <h6>Enter UPI ID or Select Bank</h6>
+  <input class="form-control mb-2" placeholder="example@upi" [(ngModel)]="upiId" name="upiId" required pattern="^[\\w.-]+@[a-zA-Z]{3,}$">
+  <select class="form-control" [(ngModel)]="selectedBank" name="bank" required>
+    <option value="">Choose Bank</option>
+    <option>HDFC Bank</option>
+    <option>ICICI Bank</option>
+    <option>State Bank of India</option>
+  </select>
+</div>
+
+
+  <!-- Confirm Button -->
+  <div class="text-end mt-4">
+    <button class="btn btn-success" (click)="confirmPayment()">🟢 Confirm & Pay</button>
+  </div>
+</div>
